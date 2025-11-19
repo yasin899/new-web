@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ===========================
+           Page Title Section
+        ============================ */
+        .page-title {
+       
+           
+            text-align: center;
+            color: rgb(0, 0, 0);
+        }
+       
+        .contact-info {
+            width: 90%;
+            max-width: 1100px;
+            margin: 60px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+        }
+        .contact-card {
+            flex: 1 1 250px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .contact-card:hover {
+            background: #0d6efd;
+            color: white;
+        }
+        .contact-card h4 {
+            margin-bottom: 10px;
+        }
+
+        /* ===========================
+           Contact Form Section
+        ============================ */
+        .contact-form {
+            width: 90%;
+            max-width: 700px;
+            margin: 60px auto;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .contact-form button {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .contact-form button:hover {
+            background: #0056b3;
+        }
+
+        /* ===========================
+           Google Map Section
+        ============================ */
+        .map-section {
+            width: 90%;
+            max-width: 1100px;
+            margin: 60px auto;
+        }
+        .map-section iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        @media(max-width:768px){
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <style>
+        .custom-nav {
+            width: 100%;
+            background: #111;
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+        image{
+            height: 60px;
+        }
+        .nav-container {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 50%;
+        }
+        
+     
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: "";
+            width: 0;
+            height: 2px;
+            background: #fff;
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        #liveTime {
+            font-size: 16px;
+            margin-left: 20px;
+        }
+
+        .nav-links a:hover {
+            color: #00eaff;
+            transform: translateY(-2px);
+            transition: 0.3s;
+        }
+        .nav-links a::after {
+            content: "";
+            width: 0;
+            height: 2px;
+            background: #00eaff;
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile responsive */
+        .menu-btn {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+        @media(max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #111;
+                width: 100%;
+                padding: 15px 0;
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-btn {
+                display: block;
+            }
+            
+        }
+
+        
+    </style>
+
+    <nav class="custom-nav">
+        <div class="nav-container">
+            <div class="logo"><img src="images.jpg" alt=" Haso apa" srcset="" style="border-radius: 50%; width: 50px; height: 50px;" ></div>
+
+            <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="service.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <span id="liveTime"></span>
+        </div>
+    </nav>
+
+    <!-- =====================
+         Page Title
+    ====================== -->
+    <section class="page-title">
+        <h1>Contact Us</h1>
+    </section>
+
+    <!-- =====================
+         Direct Contact Information
+    ====================== -->
+    <section class="contact-info">
+        <div class="contact-card">
+            <h4>Email</h4>
+            <p>info@example.com</p>
+        </div>
+        <div class="contact-card">
+            <h4>Phone</h4>
+            <p>+880123456789</p>
+        </div>
+        <div class="contact-card">
+            <h4>Address</h4>
+            <p>Dhaka, Bangladesh</p>
+        </div>
+    </section>
+
+    <!-- =====================
+         Contact Form
+    ====================== -->
+    <section>
+        <div class="contact-form">
+            <h2 style="text-align:center; margin-bottom:20px;">Send Us a Message</h2>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <input type="text" id="phone" placeholder="Phone Number" required>
+                <input type="text" id="address" placeholder="Address" required>
+                <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <p id="formMessage" style="color:red; text-align:center; margin-top:10px;"></p>
+        </div>
+    </section>
+
+    <!-- =====================
+         Google Map Section
+    ====================== -->
+    <section class="map-section">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.902441234!2d90.3914!3d23.7509!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755bf5d0c5e55b1%3A0x2b6939b92c0f2!2sDhaka%2C%20Bangladesh!5e0!3m2!1sen!2sbd!4v1700388200011!5m2!1sen!2sbd" 
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <!-- =====================
+         Footer Section
+    ====================== -->
+    <!-- Include your footer here -->
+
+    <!-- =====================
+         JavaScript Form Validation
+    ====================== -->
+    <script>
+        const form = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+
+            // Input values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Simple Validation
+            if(name === "" || email === "" || phone === "" || address === "" || message === ""){
+                formMessage.textContent = "All fields are required!";
+                return;
+            }
+
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if(!email.match(emailPattern)){
+                formMessage.textContent = "Please enter a valid email!";
+                return;
+            }
+
+            const phonePattern = /^[0-9]{10,14}$/;
+            if(!phone.match(phonePattern)){
+                formMessage.textContent = "Please enter a valid phone number!";
+                return;
+            }
+
+            formMessage.style.color = "green";
+            formMessage.textContent = "Message sent successfully!";
+            form.reset();
+        });
+    </script>
+
+        <footer style="
+    background: #1a1a1a;
+    color: #e0e0e0;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 40px;
+    border-top: 2px solid #444;">
+    
+   
+    <p style="margin: 0; font-size: 14px;">© 2025 All rights reserved.</p>
+</footer>
+
+</body>
+</html>

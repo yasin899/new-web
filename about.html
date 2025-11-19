@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+        
+        .custom-nav {
+            width: 100%;
+            background: #111;
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+        image{
+            height: 60px;
+        }
+        .nav-container {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 50%;
+        }
+        
+     
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: "";
+            width: 0;
+            height: 2px;
+            background: #fff;
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        #liveTime {
+            font-size: 16px;
+            margin-left: 20px;
+        }
+
+        .nav-links a:hover {
+            color: #00eaff;
+            transform: translateY(-2px);
+            transition: 0.3s;
+        }
+        .nav-links a::after {
+            content: "";
+            width: 0;
+            height: 2px;
+            background: #00eaff;
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile responsive */
+        .menu-btn {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+        @media(max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #111;
+                width: 100%;
+                padding: 15px 0;
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-btn {
+                display: block;
+            }
+            
+        }
+
+        
+   
+        /* ===========================
+           Page Title Section
+        ============================ */
+        .page-title {
+            /* background: #0d6efd; */
+            padding: 70px 0;
+            text-align: center;
+            color: rgb(7, 0, 0);
+        }
+        .page-title h1 {
+            font-size: 40px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        /* ===========================
+           Biography Section
+        ============================ */
+        .bio-section {
+            width: 90%;
+            max-width: 1100px;
+            margin: 60px auto;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .bio-section img {
+            width: 300px;
+            border-radius: 10px;
+        }
+        .bio-text h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .bio-text p {
+            line-height: 1.8;
+            font-size: 17px;
+            color: #444;
+        }
+
+        /* ===========================
+           Clients Section
+        ============================ */
+        .client-section {
+            width: 90%;
+            max-width: 1100px;
+            margin: 60px auto;
+        }
+        .client-section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+        .client-logos {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .client-logos img {
+            height: 70px;
+            filter: grayscale(100%);
+            transition: 0.3s;
+        }
+        .client-logos img:hover {
+            filter: grayscale(0);
+            transform: scale(1.1);
+        }
+
+        /* ===========================
+           Skill Section
+        ============================ */
+        .skill-section {
+            width: 90%;
+            max-width: 1100px;
+            margin: 60px auto;
+        }
+        .skill-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .skill-box {
+            margin-bottom: 20px;
+        }
+        .skill-title {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .skill-bar {
+            width: 100%;
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: #0d6efd;
+            border-radius: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bio-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .bio-section img {
+                width: 250px;
+            }
+        }
+    </style>
+    
+    <nav class="custom-nav">
+        <div class="nav-container">
+            <div class="logo"><img src="images.jpg" alt=" Haso apa" srcset="" style="border-radius: 50%; width: 50px; height: 50px;" ></div>
+
+            <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="service.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <span id="liveTime"></span>
+        </div>
+    </nav>
+</head>
+
+<body>
+
+    <!-- =====================
+         Page Title
+    ====================== -->
+    <section class="page-title">
+        <h1>About Me</h1>
+    </section>
+
+    <!-- =====================
+         Biography Section
+    ====================== -->
+    <section class="bio-section">
+        <img src="images.jpg" alt="Profile Photo">
+
+        <div class="bio-text">
+            <h2>Who Am I?</h2>
+            <p>
+                I am a professional Web Designer & Frontend Developer with years of
+                experience in creating modern, responsive, and user-friendly websites.
+                I love turning ideas into visually appealing digital experiences.
+            </p>
+        </div>
+    </section>
+
+    <!-- =====================
+         Clients Section
+    ====================== -->
+    <section class="client-section">
+        <h2>Existing Clients</h2>
+
+        <div class="client-logos">
+            <img src="images.jpg" alt="">
+            <img src="images.jpg" alt="">
+            <img src="images.jpg" alt="">
+            <img src="images.jpg" alt="">
+        </div>
+    </section>
+
+    <!-- =====================
+         Skills Section
+    ====================== -->
+    <section class="skill-section">
+        <h2>My Skills</h2>
+
+        <div class="skill-box">
+            <p class="skill-title">HTML</p>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%;"></div></div>
+        </div>
+
+        <div class="skill-box">
+            <p class="skill-title">CSS</p>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+        </div>
+
+        <div class="skill-box">
+            <p class="skill-title">JavaScript</p>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+        </div>
+
+        <div class="skill-box">
+            <p class="skill-title">React</p>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width: 75%;"></div></div>
+        </div>
+    </section>
+
+    <!-- Footer এখানে যুক্ত করবেন -->
+     <footer style="
+    background: #1a1a1a;
+    color: #e0e0e0;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 40px;
+    border-top: 2px solid #444;">
+    
+   
+    <p style="margin: 0; font-size: 14px;">© 2025 All rights reserved.</p>
+</footer>
+
+
+</body>
+</html>

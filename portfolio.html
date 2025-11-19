@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+      
+        /* ===========================
+           Section Common Styles
+        ============================ */
+        section {
+            padding: 60px 0;
+        }
+        section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+        }
+
+        /* ===========================
+           Personal Info
+        ============================ */
+        .personal-info {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .personal-info div {
+            flex: 1 1 45%;
+        }
+        .personal-info img {
+            max-width: 300px;
+            border-radius: 10px;
+        }
+
+        /* ===========================
+           Education Section
+        ============================ */
+        .education-list {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .education-item {
+            margin-bottom: 20px;
+        }
+        .education-item h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+        .education-item p {
+            margin: 2px 0 0;
+        }
+
+        /* ===========================
+           Skills Section
+        ============================ */
+        .skills {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .skill-box {
+            flex: 1 1 45%;
+        }
+        .skill-bar {
+            background: #ddd;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: #0d6efd;
+        }
+
+        /* ===========================
+           Work Experience
+        ============================ */
+        .experience-list {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .experience-item {
+            margin-bottom: 20px;
+        }
+        .experience-item h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+        .experience-item p {
+            margin: 2px 0 0;
+        }
+
+        @media(max-width: 768px){
+            .personal-info div {
+                flex: 1 1 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+     <style>
+        .custom-nav {
+            width: 100%;
+            background: #111;
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+        image{
+            height: 60px;
+        }
+        .nav-container {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 50%;
+        }
+        
+     
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: "";
+            width: 0;
+            height: 2px;
+            background: #fff;
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        #liveTime {
+            font-size: 16px;
+            margin-left: 20px;
+        }
+
+        .nav-links a:hover {
+            color: #00eaff;
+            transform: translateY(-2px);
+            transition: 0.3s;
+        }
+        .nav-links a::after {
+            content: "";
+            width: 0;
+            height: 2px;
+            background: #00eaff;
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile responsive */
+        .menu-btn {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+        @media(max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #111;
+                width: 100%;
+                padding: 15px 0;
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-btn {
+                display: block;
+            }
+            
+        }
+
+        
+    </style>
+
+    <nav class="custom-nav">
+        <div class="nav-container">
+            <div class="logo"><img src="images.jpg" alt=" Haso apa" srcset="" style="border-radius: 50%; width: 50px; height: 50px;" ></div>
+
+            <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="service.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <span id="liveTime"></span>
+        </div>
+    </nav>
+</head>
+<body>
+
+    
+    <!-- =====================
+         Personal Information
+    ====================== -->
+    <section>
+        <h2>Personal Information</h2>
+        <div class="personal-info">
+            <div>
+                <img src="images.jpg" alt="Profile Photo">
+            </div>
+            <div>
+                <p><strong>Name:</strong> Abrar Chowdhury</p>
+                <p><strong>Email:</strong> abrar@example.com</p>
+                <p><strong>Phone:</strong> +880123456789</p>
+                <p><strong>Address:</strong> Dhaka, Bangladesh</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================
+         Education Information
+    ====================== -->
+    <section>
+        <h2>Education</h2>
+        <div class="education-list">
+            <div class="education-item">
+                <h5>Bachelor of Science in Computer Science</h5>
+                <p>University of Dhaka | 2018 - 2022</p>
+            </div>
+            <div class="education-item">
+                <h5>Higher Secondary Certificate</h5>
+                <p>Dhaka College | 2016 - 2018</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================
+         Special Skills
+    ====================== -->
+    <section>
+        <h2>Special Skills</h2>
+        <div class="skills">
+            <div class="skill-box">
+                <p>HTML</p>
+                <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%;"></div></div>
+            </div>
+            <div class="skill-box">
+                <p>CSS</p>
+                <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-box">
+                <p>JavaScript</p>
+                <div class="skill-bar"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill-box">
+                <p>React</p>
+                <div class="skill-bar"><div class="skill-bar-fill" style="width: 75%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================
+         Training & Certifications (Bootstrap Modal)
+    ====================== -->
+    <section>
+        <h2>Training & Certifications</h2>
+        <div class="text-center">
+            <!-- Button trigger modal -->
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#trainingModal">
+                View Certifications
+            </button>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="trainingModal" tabindex="-1" aria-labelledby="trainingModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="trainingModalLabel">Training & Certifications</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <ul>
+                            <li>Frontend Web Development - Udemy</li>
+                            <li>React JS Advanced Course - Coursera</li>
+                            <li>JavaScript Mastery - FreeCodeCamp</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================
+         Working Experience
+    ====================== -->
+    <section>
+        <h2>Working Experience</h2>
+        <div class="experience-list">
+            <div class="experience-item">
+                <h5>Frontend Developer</h5>
+                <p>XYZ Company | 2022 - Present</p>
+                <p>Working on responsive web applications using HTML, CSS, JS, React.</p>
+            </div>
+            <div class="experience-item">
+                <h5>Intern Web Developer</h5>
+                <p>ABC Tech | 2021 - 2022</p>
+                <p>Assisted in designing landing pages and improving website performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================
+         Footer Section
+    ====================== -->
+    <!-- Include your footer here -->
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+        <footer style="
+    background: #1a1a1a;
+    color: #e0e0e0;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 40px;
+    border-top: 2px solid #444;">
+    
+   
+    <p style="margin: 0; font-size: 14px;">© 2025 All rights reserved.</p>
+</footer>
+</body>
+</html>
